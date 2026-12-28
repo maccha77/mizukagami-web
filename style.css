@@ -1,0 +1,50 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #f1ebdc;
+  color: #17191f;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: clamp(2.6rem, 9vmin, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  pointer-events: none;
+  transition: opacity 1.6s ease;
+}
+#title.gone {
+  opacity: 0;
+}
+#unsupported {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 2rem;
+  line-height: 2;
+}
+#unsupported[hidden] {
+  display: none;
+}
