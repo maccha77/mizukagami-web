@@ -512,7 +512,8 @@ void main(){
   int kind = int(vExt.w);
   float shape = smoothstep(0.02, 0.95, g);
   // 線の太さから体の輪郭へ、ひと続きに変わる。写した墨も魚の模様も同じ輪郭の中で読む
-  float half_ = mix(radius, len * wideAt(q.x, K), shape);
+  float wide = max(wideAt(q.x, K), 0.004); // 頭の先で幅が0になると、真横へ線が伸びる
+  float half_ = mix(radius, len * wide, shape);
   float n = q.y / max(half_, 1e-5);
   float a = 0.0;
   if (shape < 1.0) {
@@ -526,7 +527,7 @@ void main(){
   }
   if (shape > 0.0) {
     float px = 1.2 * fwidth(vP.x) / len;
-    float v = n * wideAt(q.x, K);
+    float v = n * wide;
     float form = kind == 0 ? minnow(q.x, v, K, px) : kind == 1 ? goldfish(q.x, v, K, px) : kind == 2 ? eel(q.x, v, K, px)
                : kind == 3 ? catfish(q.x, v, K, px) : ray(q.x, v, K, px);
     a = mix(a, form, smoothstep(0.2, 0.9, shape));
